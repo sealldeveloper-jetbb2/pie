@@ -105,31 +105,33 @@ test.describe('PieIconWithBackground - Component tests', () => {
         });
     });
 
-    test.describe('disabled prop', () => {
-        test('should apply the is-disabled class when disabled is true', async ({ page }) => {
+    test.describe('isDimmed prop', () => {
+        test('should apply the is-dimmed class when isDimmed is true', async ({ page }) => {
             // Arrange
             const basePage = new BasePage(page, 'icon-with-background--default');
 
-            await basePage.load({ disabled: true });
+            await basePage.load({ isDimmed: true });
 
             // Act
             const iconWithBackground = page.locator(componentSelector);
 
             // Assert
-            await expect(iconWithBackground).toHaveClass(/is-disabled/);
+            await expect(iconWithBackground).toHaveClass(/is-dimmed/);
         });
 
-        test('should not apply the is-disabled class when disabled is false', async ({ page }) => {
+        // The arg is deliberately omitted rather than passed as `isDimmed: false`, for the
+        // same boolean serialisation reason noted on the isStrong negative case above.
+        test('should not apply the is-dimmed class when isDimmed is not set', async ({ page }) => {
             // Arrange
             const basePage = new BasePage(page, 'icon-with-background--default');
 
-            await basePage.load({ disabled: false });
+            await basePage.load();
 
             // Act
             const iconWithBackground = page.locator(componentSelector);
 
             // Assert
-            await expect(iconWithBackground).not.toHaveClass(/is-disabled/);
+            await expect(iconWithBackground).not.toHaveClass(/is-dimmed/);
         });
     });
 
