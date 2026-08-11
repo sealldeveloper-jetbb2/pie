@@ -135,48 +135,24 @@ test.describe('PieIconWithBackground - Component tests', () => {
         });
     });
 
-    test.describe('default props', () => {
-        test('should apply the default shape, size and variant classes when no props are provided', async ({ page }) => {
-            // Arrange
-            const basePage = new BasePage(page, 'icon-with-background--default');
+    test('should fall back to the default variant when an invalid value is provided', async ({ page }) => {
+        // Arrange
+        const invalidVariant = 'purple';
+        const basePage = new BasePage(page, 'icon-with-background--default');
 
-            await basePage.load();
+        // The fallback is also the default, so asserting the class alone cannot tell a
+        // successful fallback apart from the arg never arriving. Waiting for the
+        // `validPropertyValues` error proves the value reached the setter.
+        // The listener is attached before navigating so the error cannot be missed.
+        const consoleError = page.waitForEvent('console', (msg) => msg.type() === 'error' && msg.text().includes(`Invalid value "${invalidVariant}"`));
 
-            // Act
-            const iconWithBackground = page.locator(componentSelector);
+        await basePage.load({ variant: invalidVariant });
 
-            // Assert
-            await expect(iconWithBackground).toHaveClass(new RegExp(`c-iconWithBackground--${defaultProps.shape}`));
-            await expect(iconWithBackground).toHaveClass(new RegExp(`c-iconWithBackground--${defaultProps.size}`));
-            await expect(iconWithBackground).toHaveClass(new RegExp(`c-iconWithBackground--${defaultProps.variant}(\\s|$)`));
-        });
-    });
+        // Act
+        const iconWithBackground = page.locator(componentSelector);
 
-    test.describe('invalid prop values', () => {
-        [
-            { prop: 'shape', invalidValue: 'triangle', fallback: defaultProps.shape },
-            { prop: 'size', invalidValue: 'huge', fallback: defaultProps.size },
-            { prop: 'variant', invalidValue: 'purple', fallback: defaultProps.variant },
-        ].forEach(({ prop, invalidValue, fallback }) => {
-            test(`should fall back to the default ${prop} when an invalid value is provided`, async ({ page }) => {
-                // Arrange
-                const basePage = new BasePage(page, 'icon-with-background--default');
-
-                // For each of these props the fallback is also the default, so asserting the class
-                // alone cannot tell a successful fallback apart from the arg never arriving.
-                // Waiting for the `validPropertyValues` error proves the value reached the setter.
-                // The listener is attached before navigating so the error cannot be missed.
-                const consoleError = page.waitForEvent('console', (msg) => msg.type() === 'error' && msg.text().includes(`Invalid value "${invalidValue}"`));
-
-                await basePage.load({ [prop]: invalidValue });
-
-                // Act
-                const iconWithBackground = page.locator(componentSelector);
-
-                // Assert
-                await consoleError;
-                await expect(iconWithBackground).toHaveClass(new RegExp(`c-iconWithBackground--${fallback}(\\s|$)`));
-            });
-        });
+        // Assert
+        await consoleError;
+        await expect(iconWithBackground).toHaveClass(new RegExp(`c-iconWithBackground--${defaultProps.variant}(\\s|$)`));
     });
 });

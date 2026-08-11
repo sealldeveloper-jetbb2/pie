@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch *)",
+      "Bash(git --no-pager log --oneline -5 HEAD)",
+      "Bash(git --no-pager log --oneline -5 origin/DSW-4172-pie-icon-with-background-component-unit-tests)",
+      "Bash(git --no-pager log --oneline --left-right HEAD...origin/DSW-4172-pie-icon-with-background-component-unit-tests)"
+    ]
+  }
+}
