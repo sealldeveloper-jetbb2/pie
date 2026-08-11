@@ -25,10 +25,10 @@ test.describe('PieIconWithBackground - Visual tests', () => {
         await percySnapshot(page, 'PieIconWithBackground - Variant variations', percyWidths);
     });
 
-    test('should render the dimmed state', async ({ page }) => {
-        const basePage = new BasePage(page, 'icon-with-background--dimmed');
+    test('should render the disabled state', async ({ page }) => {
+        const basePage = new BasePage(page, 'icon-with-background--disabled');
         await basePage.load();
 
-        await percySnapshot(page, 'PieIconWithBackground - Dimmed', percyWidths);
+        await percySnapshot(page, 'PieIconWithBackground - Disabled', percyWidths);
     });
 });

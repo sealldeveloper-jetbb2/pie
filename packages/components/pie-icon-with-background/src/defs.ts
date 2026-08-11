@@ -38,9 +38,9 @@ export interface IconWithBackgroundProps {
     isStrong?: boolean;
 
     /**
-     * When true, applies dimmed colours to the component.
+     * When true, applies disabled colours to the component.
      */
-    isDimmed?: boolean;
+    disabled?: boolean;
 }
 
 export type DefaultProps = ComponentDefaultProps<IconWithBackgroundProps>;
@@ -50,5 +50,5 @@ export const defaultProps: DefaultProps = {
     size: 'medium',
     variant: 'neutral',
     isStrong: false,
-    isDimmed: false,
+    disabled: false,
 };

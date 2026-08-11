@@ -55,11 +55,11 @@ const iconWithBackgroundStoryMeta: IconWithBackgroundStoryMeta = {
                 summary: String(defaultProps.isStrong),
             },
         },
-        isDimmed: {
-            description: 'When true, applies dimmed colours to the component.',
+        disabled: {
+            description: 'When true, applies disabled colours to the component.',
             control: 'boolean',
             defaultValue: {
-                summary: String(defaultProps.isDimmed),
+                summary: String(defaultProps.disabled),
             },
         },
     },
@@ -79,9 +79,9 @@ const Template: TemplateFunction<IconWithBackgroundProps> = ({
     size,
     variant,
     isStrong,
-    isDimmed,
+    disabled,
 }) => html`
-    <pie-icon-with-background shape="${ifDefined(shape)}" size="${ifDefined(size)}" variant="${ifDefined(variant)}" ?isStrong="${isStrong}" ?isDimmed="${isDimmed}">
+    <pie-icon-with-background shape="${ifDefined(shape)}" size="${ifDefined(size)}" variant="${ifDefined(variant)}" ?isStrong="${isStrong}" ?disabled="${disabled}">
         <icon-heart-filled></icon-heart-filled>
     </pie-icon-with-background>
 `;
@@ -115,4 +115,4 @@ export const Brand08 = createIconWithBackgroundStory({ variant: 'brand-08' });
 
 export const Brand05Strong = createIconWithBackgroundStory({ variant: 'brand-05', isStrong: true });
 
-export const Dimmed = createIconWithBackgroundStory({ isDimmed: true });
+export const Disabled = createIconWithBackgroundStory({ disabled: true });
