@@ -88,14 +88,11 @@ test.describe('PieIconWithBackground - Component tests', () => {
             await expect(iconWithBackground).toHaveClass(/c-iconWithBackground--strong/);
         });
 
-        // The arg is deliberately omitted rather than passed as `isStrong: false`.
-        // `BasePage.composePath` serialises booleans as the bare string `false`, so
-        // passing it would depend on Storybook coercing `"false"` back to a boolean.
-        test('should not apply the strong class when isStrong is not set', async ({ page }) => {
+        test('should not apply the strong class when isStrong is false', async ({ page }) => {
             // Arrange
             const basePage = new BasePage(page, 'icon-with-background--default');
 
-            await basePage.load({ variant: 'brand-05' });
+            await basePage.load({ variant: 'brand-05', isStrong: false });
 
             // Act
             const iconWithBackground = page.locator(componentSelector);

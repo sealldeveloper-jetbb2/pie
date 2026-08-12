@@ -4,7 +4,8 @@
       "Bash(git fetch *)",
       "Bash(git --no-pager log --oneline -5 HEAD)",
       "Bash(git --no-pager log --oneline -5 origin/DSW-4172-pie-icon-with-background-component-unit-tests)",
-      "Bash(git --no-pager log --oneline --left-right HEAD...origin/DSW-4172-pie-icon-with-background-component-unit-tests)"
+      "Bash(git --no-pager log --oneline --left-right HEAD...origin/DSW-4172-pie-icon-with-background-component-unit-tests)",
+      "Bash(awk 'NR>=1 && NR<=50 {printf \"%d\\\\t%s\\\\n\", NR, $0}' pie-list/test/visual/pie-list.spec.ts)"
     ]
   }
 }
